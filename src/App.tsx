@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sparkles, MapPin, Calendar, Clock } from "lucide-react";
+import { BRIDE_NAME, GROOM_NAME, readGuestFromLocation } from "./guest";
 
 /**
  * Template: Lavender Orchid
@@ -201,16 +202,18 @@ function CountdownTimer() {
   );
 }
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwPF232Meqv4P56WQku65d5dlJgzU5wz799BJkanXfcSqkjbgd7N54Xrs19Ux619qS9/exec";
+// Web app URL from google-apps-script/Code.gs (Deploy → Web app). Ends in /exec.
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyefdAUrXSS_A__wHlCpqi_fsBxcmh9Nc0_iQsKPjoGM9zv8dCdW94u6qSSShyPD_8SKQ/exec";
 
 export default function WeddingInvitation() {
   const [isOpened, setIsOpened] = useState(false);
+  const [guestName] = useState(() => readGuestFromLocation());
   const [isLowPerformanceMode, setIsLowPerformanceMode] = useState(false);
   const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
   // Form State
-  const [rsvpData, setRsvpData] = useState({ name: "", guests: "1", dietary: "" });
-  const [wishData, setWishData] = useState({ name: "", message: "" });
+  const [rsvpData, setRsvpData] = useState({ name: guestName, guests: "1", dietary: "" });
+  const [wishData, setWishData] = useState({ name: guestName, message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<null | "rsvp_success" | "wish_success" | "error">(null);
 
@@ -239,6 +242,8 @@ export default function WeddingInvitation() {
         const headerName = fieldMapping[key] || key;
         params.append(headerName, data[key]);
       });
+      // Which personalised link the reply came from, e.g. "Mr. Sanjaya".
+      params.append("Invited As", guestName);
 
       // Using GET with no-cors is the most reliable way to trigger Google Apps Script
       // even if the browser blocks the JSON response due to CORS redirects.
@@ -252,8 +257,8 @@ export default function WeddingInvitation() {
       setSubmitStatus(`${formName}_success` as any);
 
       // Reset forms
-      if (formName === "rsvp") setRsvpData({ name: "", guests: "1", dietary: "" });
-      else setWishData({ name: "", message: "" });
+      if (formName === "rsvp") setRsvpData({ name: guestName, guests: "1", dietary: "" });
+      else setWishData({ name: guestName, message: "" });
 
     } catch (error) {
       console.error("Submission error:", error);
@@ -399,10 +404,22 @@ export default function WeddingInvitation() {
             {/* Monogram with color accent */}
             <div className="absolute top-12 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
               <p className="font-cinzel text-[11px] tracking-[0.8em] font-bold uppercase flex flex-col items-center gap-3">
-                <span className="bg-gradient-to-r from-purple-500 via-fuchsia-400 to-violet-500 bg-clip-text text-transparent opacity-80">C & K</span>
+                <span className="bg-gradient-to-r from-purple-500 via-fuchsia-400 to-violet-500 bg-clip-text text-transparent opacity-80">{GROOM_NAME[0]} & {BRIDE_NAME[0]}</span>
                 <span className="h-px w-8 bg-gradient-to-r from-transparent via-stone-300 to-transparent" />
               </p>
             </div>
+
+            {guestName && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6, duration: 1 }}
+                className="absolute top-24 left-1/2 -translate-x-1/2 z-10 w-[90%] max-w-md text-center pointer-events-none"
+              >
+                <p className="text-[10px] uppercase tracking-[0.5em] text-stone-500 font-bold">Dear</p>
+                <p className="font-playball text-3xl md:text-4xl text-theme-800 mt-1 drop-shadow-[0_1px_6px_rgba(255,255,255,0.9)]">{guestName}</p>
+              </motion.div>
+            )}
 
           </motion.div>
         ) : (
@@ -447,7 +464,7 @@ export default function WeddingInvitation() {
                     transition={{ delay: 1, duration: 0.8 }}
                     className="font-playball text-[11cqw] text-theme-900 leading-[1.1]"
                   >
-                    Chathura
+                    {GROOM_NAME}
                   </motion.h1>
                   <motion.div
                     initial={{ scale: 0 }}
@@ -463,7 +480,7 @@ export default function WeddingInvitation() {
                     transition={{ delay: 1.4, duration: 0.8 }}
                     className="font-playball text-[11cqw] text-theme-900 leading-[1.1]"
                   >
-                    Kavindi
+                    {BRIDE_NAME}
                   </motion.h1>
 
                   <motion.div
@@ -542,6 +559,16 @@ export default function WeddingInvitation() {
                       <span className="w-1 h-1 rotate-45 bg-theme-300" />
                     </div>
 
+                    {/* Personal invitation */}
+                    {guestName && (
+                      <p className="font-serif italic text-lg md:text-2xl text-stone-600 leading-relaxed tracking-wide mb-8 max-w-xl">
+                        We cordially invite{" "}
+                        <span className="not-italic font-playball text-3xl md:text-4xl text-theme-800 whitespace-nowrap">{guestName}</span>
+                        <br />
+                        to celebrate our special day with us.
+                      </p>
+                    )}
+
                     {/* Invitation line */}
                     <p className="font-serif italic text-lg md:text-2xl text-stone-600 leading-relaxed tracking-wide">
                       You are cordially invited to
@@ -588,7 +615,7 @@ export default function WeddingInvitation() {
                         <p className="text-[7px] md:text-[8px] uppercase tracking-[0.4em] font-bold text-stone-400">Beloved son of</p>
                         <p className="text-xs md:text-sm font-cinzel text-stone-600 tracking-wide leading-relaxed">Mr. & Mrs.<br />Premarathna Kodithuwakku</p>
                       </div>
-                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Chathura</h3>
+                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">{GROOM_NAME}</h3>
                     </div>
                   </motion.div>
 
@@ -622,7 +649,7 @@ export default function WeddingInvitation() {
                         <p className="text-[7px] md:text-[8px] uppercase tracking-[0.4em] font-bold text-stone-400">Beloved daughter of</p>
                         <p className="text-xs md:text-sm font-cinzel text-stone-600 tracking-wide leading-relaxed">Mr. & Mrs.<br />Ajantha Manjula</p>
                       </div>
-                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Kavindi</h3>
+                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">{BRIDE_NAME}</h3>
                     </div>
                   </motion.div>
                 </div>
@@ -982,7 +1009,7 @@ export default function WeddingInvitation() {
                         Thank You
                       </div>
                       <p className="text-[9px] md:text-[11px] uppercase tracking-[0.8em] text-theme-600 font-bold relative z-10 bg-[#FFFFFF] px-6 py-2 rounded-full border border-theme-100/50 shadow-sm">With Love</p>
-                      <h3 className="font-playball text-[3.2rem] sm:text-6xl md:text-8xl text-theme-900 relative z-10 drop-shadow-sm px-4 pt-4 leading-none">Chathura & Kavindi</h3>
+                      <h3 className="font-playball text-[3.2rem] sm:text-6xl md:text-8xl text-theme-900 relative z-10 drop-shadow-sm px-4 pt-4 leading-none">{GROOM_NAME} & {BRIDE_NAME}</h3>
 
                       <motion.img
                         initial={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -1001,7 +1028,7 @@ export default function WeddingInvitation() {
               {/* Footer */}
               <footer className="py-20 border-t border-theme-200/30 text-center relative z-10 space-y-6">
                 <p className="text-[9px] md:text-[11px] uppercase tracking-[0.5em] text-stone-500 font-bold">
-                  © 2027 Chathura & Kavindi. All rights reserved.
+                  © 2027 {GROOM_NAME} & {BRIDE_NAME}. All rights reserved.
                 </p>
 
                 <div className="flex flex-col items-center gap-2 pt-8">
