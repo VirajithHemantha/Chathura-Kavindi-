@@ -5,12 +5,12 @@ import { Sparkles, MapPin, Calendar, Clock } from "lucide-react";
 /**
  * Template: Lavender Orchid
  * Premium White & Purple Wedding Invitation
- * Names: Kavindu & Sanduni
+ * Names: Chathura & Kavindi
  * Background: White
  * Accents: Purple / Lavender
  */
 
-const backgroundMusic = "/fani_ellie-goulding-love-me-like-you-do-mp3.mp3";
+const backgroundMusic = "/Christina%20Perri%20-%20A%20Thousand%20Years%20(1).mp3";
 
 const flowerImage = "/silver_orchid.png";
 const flowerCornerImage = "/silver_orchid_corner.png";
@@ -142,7 +142,7 @@ function FloatingPetals({ disabled = false, vibrant = false }: { disabled?: bool
 }
 
 function CountdownTimer() {
-  const targetDate = new Date("April 3, 2027 10:00:00").getTime();
+  const targetDate = new Date("January 17, 2027 10:00:00").getTime();
   const [timeLeft, setTimeLeft] = useState(targetDate - Date.now());
 
   React.useEffect(() => {
@@ -399,7 +399,7 @@ export default function WeddingInvitation() {
             {/* Monogram with color accent */}
             <div className="absolute top-12 left-1/2 -translate-x-1/2 z-10 pointer-events-none">
               <p className="font-cinzel text-[11px] tracking-[0.8em] font-bold uppercase flex flex-col items-center gap-3">
-                <span className="bg-gradient-to-r from-purple-500 via-fuchsia-400 to-violet-500 bg-clip-text text-transparent opacity-80">K & S</span>
+                <span className="bg-gradient-to-r from-purple-500 via-fuchsia-400 to-violet-500 bg-clip-text text-transparent opacity-80">C & K</span>
                 <span className="h-px w-8 bg-gradient-to-r from-transparent via-stone-300 to-transparent" />
               </p>
             </div>
@@ -447,7 +447,7 @@ export default function WeddingInvitation() {
                     transition={{ delay: 1, duration: 0.8 }}
                     className="font-playball text-[11cqw] text-theme-900 leading-[1.1]"
                   >
-                    Kavindu
+                    Chathura
                   </motion.h1>
                   <motion.div
                     initial={{ scale: 0 }}
@@ -463,7 +463,7 @@ export default function WeddingInvitation() {
                     transition={{ delay: 1.4, duration: 0.8 }}
                     className="font-playball text-[11cqw] text-theme-900 leading-[1.1]"
                   >
-                    Sanduni
+                    Kavindi
                   </motion.h1>
 
                   <motion.div
@@ -478,8 +478,8 @@ export default function WeddingInvitation() {
                       <div className="w-[1.2cqw] h-[1.2cqw] rotate-45 bg-theme-500 shrink-0" />
                       <div className="h-px w-full bg-gradient-to-l from-transparent to-theme-400" />
                     </div>
-                    <p className="font-cinzel text-[3.6cqw] text-stone-700 tracking-[0.25em] font-bold">2027.04.03</p>
-                    <p className="font-cinzel text-[1.9cqw] text-theme-600 tracking-[0.2em] uppercase font-bold mt-[1cqw]">Rimakvin River Edge Resort & Banquet</p>
+                    <p className="font-cinzel text-[3.6cqw] text-stone-700 tracking-[0.25em] font-bold">2027.01.17</p>
+                    <p className="font-cinzel text-[1.9cqw] text-theme-600 tracking-[0.2em] uppercase font-bold mt-[1cqw]">Royal Green Paradise Hotel</p>
                   </motion.div>
                 </motion.div>
               </div>
@@ -574,7 +574,7 @@ export default function WeddingInvitation() {
 
                 <div className="relative w-full flex flex-col md:flex-row items-center justify-center md:items-stretch gap-6 md:gap-10 my-12 md:my-20 z-10 px-2 lg:px-8">
 
-                  {/* Kavindu's Card */}
+                  {/* Chathura's Card */}
                   <motion.div
                     initial={{ opacity: 0, x: -30, y: 20 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -586,9 +586,9 @@ export default function WeddingInvitation() {
                     <div className="relative z-10 space-y-4 py-8 md:py-12">
                       <div className="space-y-2">
                         <p className="text-[7px] md:text-[8px] uppercase tracking-[0.4em] font-bold text-stone-400">Beloved son of</p>
-                        <p className="text-xs md:text-sm font-cinzel text-stone-600 tracking-wide leading-relaxed">Mr. Thilak Kellapatha<br />& Mrs. Jeewani Hewage</p>
+                        <p className="text-xs md:text-sm font-cinzel text-stone-600 tracking-wide leading-relaxed">Mr. & Mrs.<br />Premarathna Kodithuwakku</p>
                       </div>
-                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Kavindu</h3>
+                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Chathura</h3>
                     </div>
                   </motion.div>
 
@@ -607,7 +607,7 @@ export default function WeddingInvitation() {
                     <div className="hidden md:block w-px h-32 bg-gradient-to-b from-theme-300 to-transparent" />
                   </div>
 
-                  {/* Sanduni's Card - Offset structurally on desktop */}
+                  {/* Kavindi's Card - Offset structurally on desktop */}
                   <motion.div
                     initial={{ opacity: 0, x: 30, y: 20 }}
                     whileInView={{ opacity: 1, x: 0, y: 0 }}
@@ -620,9 +620,9 @@ export default function WeddingInvitation() {
                     <div className="relative z-10 space-y-4 py-8 md:py-12">
                       <div className="space-y-2">
                         <p className="text-[7px] md:text-[8px] uppercase tracking-[0.4em] font-bold text-stone-400">Beloved daughter of</p>
-                        <p className="text-xs md:text-sm font-cinzel text-stone-600 tracking-wide leading-relaxed">Mr. Westan Jayarathne<br />& Mrs. Srima Rajapaksha</p>
+                        <p className="text-xs md:text-sm font-cinzel text-stone-600 tracking-wide leading-relaxed">Mr. & Mrs.<br />Ajantha Manjula</p>
                       </div>
-                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Sanduni</h3>
+                      <h3 className="text-5xl md:text-7xl font-playball text-theme-800 group-hover:scale-110 transition-transform duration-700 pt-6 drop-shadow-sm">Kavindi</h3>
                     </div>
                   </motion.div>
                 </div>
@@ -640,8 +640,8 @@ export default function WeddingInvitation() {
                     <div className="flex flex-col items-center flex-1">
                       <Calendar className="w-6 h-6 md:w-8 md:h-8 text-theme-500 mb-4 opacity-80" />
                       <p className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] md:tracking-[0.4em] text-stone-400 font-bold mb-3">The Date</p>
-                      <p className="font-cinzel text-xl md:text-3xl text-theme-900 tracking-widest font-bold whitespace-nowrap">2027.04.03</p>
-                      <p className="font-cinzel text-lg md:text-xl text-theme-600 tracking-[0.3em] font-normal mt-2">MONDAY</p>
+                      <p className="font-cinzel text-xl md:text-3xl text-theme-900 tracking-widest font-bold whitespace-nowrap">2027.01.17</p>
+                      <p className="font-cinzel text-lg md:text-xl text-theme-600 tracking-[0.3em] font-normal mt-2">SUNDAY</p>
                     </div>
 
                     <div className="hidden md:flex flex-col items-center gap-3">
@@ -660,7 +660,7 @@ export default function WeddingInvitation() {
                       <Clock className="w-6 h-6 md:w-8 md:h-8 text-theme-500 mb-4 opacity-80" />
                       <p className="text-[9px] md:text-[10px] uppercase tracking-[0.3em] md:tracking-[0.4em] text-stone-400 font-bold mb-3">The Time</p>
                       <p className="font-cinzel text-xl md:text-3xl text-theme-900 tracking-widest font-bold whitespace-nowrap">10:00 AM</p>
-                      <p className="font-cinzel text-xs md:text-sm text-theme-600 tracking-[0.2em] mt-3 uppercase">To 03:00 PM</p>
+                      <p className="font-cinzel text-xs md:text-sm text-theme-600 tracking-[0.2em] mt-3 uppercase">To 04:30 PM</p>
                     </div>
                   </div>
 
@@ -683,7 +683,7 @@ export default function WeddingInvitation() {
                       <div className="flex items-center gap-6 mt-6">
                         <div className="w-12 md:w-20 h-[1.5px] bg-gradient-to-r from-transparent to-theme-300" />
                         <div className="flex flex-col items-center">
-                          <p className="font-cinzel text-xl md:text-2xl text-theme-700 font-bold tracking-[0.2em]">10:15 AM</p>
+                          <p className="font-cinzel text-xl md:text-2xl text-theme-700 font-bold tracking-[0.2em]">11:14 AM</p>
                           <p className="text-[8px] md:text-[9px] uppercase tracking-[0.3em] text-theme-400 font-bold mt-1">Onwards</p>
                         </div>
                         <div className="w-12 md:w-20 h-[1.5px] bg-gradient-to-l from-transparent to-theme-300" />
@@ -760,7 +760,7 @@ export default function WeddingInvitation() {
                         <span className="text-theme-600 font-bold uppercase tracking-[0.4em] text-[9px] md:text-[11px]">The Venue</span>
                       </div>
                       <h2 className="font-playball text-[3.5rem] sm:text-[4rem] md:text-[5.5rem] text-theme-900 leading-[1] drop-shadow-sm ml-[-4px]">
-                        Rimakvin River Edge
+                        Royal Green Paradise
                       </h2>
                     </div>
 
@@ -772,7 +772,7 @@ export default function WeddingInvitation() {
                           <MapPin className="w-4 h-4 text-theme-500" />
                         </div>
                         <p className="text-lg md:text-xl text-stone-700 font-cinzel font-medium leading-relaxed tracking-wide">
-                          Resort & Banquet,<br /> Ambalangoda.
+                          Hotel,<br /> Wellawaya.
                         </p>
                       </div>
 
@@ -783,7 +783,7 @@ export default function WeddingInvitation() {
 
                     <div className="pt-8 w-full md:w-auto">
                       <button
-                        onClick={() => window.open('https://maps.app.goo.gl/R6SaoWJYNKyhVdXT8', '_blank')}
+                        onClick={() => window.open('https://www.google.com/maps/search/?api=1&query=Royal%20Green%20Paradise%20Hotel%2C%20Wellawaya', '_blank')}
                         className="w-full md:w-auto flex items-center justify-center gap-4 bg-theme-800 text-white px-10 py-5 rounded-full font-bold uppercase tracking-[0.2em] text-[10px] md:text-xs hover:bg-theme-900 hover:shadow-xl hover:shadow-theme-900/20 transition-all duration-300 group"
                       >
                         <MapPin className="w-4 h-4 group-hover:-translate-y-1 transition-transform duration-300" />
@@ -804,7 +804,7 @@ export default function WeddingInvitation() {
                     {/* The Maps iframe */}
                     <div className="absolute inset-0 w-full h-full scale-[1.2] group-hover:scale-[1.15] transition-transform duration-[2s]">
                       <iframe
-                        src="https://maps.google.com/maps?q=Rimakvin%20River%20Edge%20Resort%20&%20Banquet,%20Ambalangoda&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        src="https://maps.google.com/maps?q=Royal%20Green%20Paradise%20Hotel,%20Wellawaya&t=&z=14&ie=UTF8&iwloc=&output=embed"
                         width="100%"
                         height="100%"
                         style={{ border: 0 }}
@@ -849,7 +849,7 @@ export default function WeddingInvitation() {
                     <div className="h-px w-16 md:w-24 bg-gradient-to-l from-transparent to-theme-300" />
                   </div>
                   <p className="text-stone-300 text-sm md:text-base max-w-md mx-auto leading-relaxed mb-16 tracking-wide font-light">
-                    We would be absolutely thrilled to celebrate with you. Kindly respond by the end of March.
+                    We would be absolutely thrilled to celebrate with you. Kindly respond by the end of December.
                   </p>
 
                   {/* Premium RSVP Form */}
@@ -982,7 +982,7 @@ export default function WeddingInvitation() {
                         Thank You
                       </div>
                       <p className="text-[9px] md:text-[11px] uppercase tracking-[0.8em] text-theme-600 font-bold relative z-10 bg-[#FFFFFF] px-6 py-2 rounded-full border border-theme-100/50 shadow-sm">With Love</p>
-                      <h3 className="font-playball text-[3.2rem] sm:text-6xl md:text-8xl text-theme-900 relative z-10 drop-shadow-sm px-4 pt-4 leading-none">Kavindu & Sanduni</h3>
+                      <h3 className="font-playball text-[3.2rem] sm:text-6xl md:text-8xl text-theme-900 relative z-10 drop-shadow-sm px-4 pt-4 leading-none">Chathura & Kavindi</h3>
 
                       <motion.img
                         initial={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -1001,7 +1001,7 @@ export default function WeddingInvitation() {
               {/* Footer */}
               <footer className="py-20 border-t border-theme-200/30 text-center relative z-10 space-y-6">
                 <p className="text-[9px] md:text-[11px] uppercase tracking-[0.5em] text-stone-500 font-bold">
-                  © 2027 Kavindu & Sanduni. All rights reserved.
+                  © 2027 Chathura & Kavindi. All rights reserved.
                 </p>
 
                 <div className="flex flex-col items-center gap-2 pt-8">
