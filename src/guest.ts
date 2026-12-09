@@ -2,6 +2,11 @@
 export const GROOM_NAME = "Chathura";
 export const BRIDE_NAME = "Kavindi";
 
+/** Event details shown in the shared WhatsApp message. */
+export const EVENT_DATE = "January 17, 2027 (Sunday)";
+export const EVENT_TIME = "10:00 AM Onwards";
+export const EVENT_VENUE = "Royal Green Paradise Hotel, Wellawaya";
+
 export const PREFIXES = [
   { code: "mr", label: "Mr." },
   { code: "mrs", label: "Mrs." },
@@ -48,6 +53,10 @@ export function buildInviteMessage(displayName: string, link: string): string {
   return `${formatGreeting(displayName)}
 
 With joyful hearts, we warmly invite you to celebrate one of the most special days of our lives as we begin our journey together.
+
+📅 Date: ${EVENT_DATE}
+⏰ Time: ${EVENT_TIME}
+📍 Venue: ${EVENT_VENUE}
 
 Please view our wedding invitation and all the event details through the link below 🌐:
 
